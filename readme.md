@@ -13,6 +13,11 @@ we get a response that this word does not exist in the dictionary.
 word as the payload the backend receives the word and then searches for the word in the used map, if it exists then 
 we get a response as the word already exist and if not then the word gets added successfully
 
+
+fontend start command - npm run dev
+backedn start command - node app.js
+
+
 the github repo link - https://github.com/Devill0104/dictionaryrepo
 Delivered stuff - backend for the app
                 - apis working both from the postman and the web
