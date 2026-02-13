@@ -11,16 +11,16 @@ app.get("/test", (req, res) => {
 })
 
 const wordsList = new Map();
-wordsList["apple"] = 1;
+wordsList.set("apple", 1);
 
 //for the add api
 app.post("/addWordToDictionary", (req, res) => {
     const body = req.body;
     const newWord = body.word;
-    
+
     console.log("wordlist earlier", wordsList);
-    if (!wordsList[newWord]) {
-        wordsList[newWord] = 1;
+    if (!wordsList.has(newWord)) {
+        wordsList.set(newWord,1);
         console.log("wordlist after", wordsList);
         res.json({
             message: "the new word added was added",
@@ -62,6 +62,21 @@ app.post('/searchWord', (req, res) => {
     }
 
 })
+
+
+app.post('/matchWords', (req, res) => {
+    const word = req.body;
+    const matchingWord = word.word;
+    console.log("m", matchingWord);
+    const listofWords = [];
+    for (let [word, count] of wordsList) {
+        if (word.startsWith(matchingWord)) {
+            listofWords.push(word);
+        }
+    }
+    res.json(listofWords);
+});
+
 
 
 //starting the app
